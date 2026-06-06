@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Minute Hero — Gamified To-Do</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+<header class="hdr">
+  <div class="brand">
+    <div class="brand-icon">⚔️</div>
+    <div class="brand-name">Last Minute Hero</div>
+  </div>
+  <div class="streak-pill">
+    <span class="streak-fire">🔥</span>
+    <span id="streak-count" class="streak-num">0</span>
+    <span style="color:var(--muted);font-weight:600">day streak</span>
+  </div>
+</header>
+
+<!-- CHARACTER -->
+<div class="char-card">
+  <div class="avatar" id="avatar-el">🧙
+    <div class="avatar-lvl" id="lvl-badge">Lv.1</div>
+  </div>
+  <div class="char-info">
+    <div class="char-name" id="char-name">Hero</div>
+    <div class="char-title" id="char-title">Apprentice Quester</div>
+    <div class="xp-bar-wrap">
+      <div class="xp-bar-labels">
+        <span id="xp-cur">0 XP</span>
+        <span id="xp-next">100 XP to next level</span>
+      </div>
+      <div class="xp-bar-track">
+        <div class="xp-bar-fill" id="xp-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="char-stats">
+    <div class="stat-blob">
+      <div class="stat-blob-val" id="total-xp-big">0</div>
+      <div class="stat-blob-lbl">Total XP</div>
+    </div>
+    <div class="stat-blob">
+      <div class="stat-blob-val" id="level-big" style="color:var(--purple)">1</div>
+      <div class="stat-blob-lbl">Level</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS ROW -->
+<div class="stats4">
+  <div class="s4card c-xp"><div class="s4num" id="s-xp">0</div><div class="s4lbl">XP Earned</div></div>
+  <div class="s4card c-done"><div class="s4num" id="s-done">0</div><div class="s4lbl">Tasks Done</div></div>
+  <div class="s4card c-streak"><div class="s4num" id="s-streak">0</div><div class="s4lbl">Day Streak</div></div>
+  <div class="s4card c-badges"><div class="s4num" id="s-badges">0</div><div class="s4lbl">Badges</div></div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+  <div>
+    <!-- ADD TASK -->
+    <div class="add-box">
+      <div class="add-row">
+        <input class="add-input" id="inp-task" placeholder="Add a new quest..." onkeydown="if(event.key==='Enter')addTask()" />
+        <select class="xp-select" id="xp-val">
+          <option value="10">+10 XP</option>
+          <option value="20">+20 XP</option>
+          <option value="30">+30 XP</option>
+          <option value="50" selected>+50 XP</option>
+          <option value="75">+75 XP</option>
+          <option value="100">+100 XP</option>
+        </select>
+        <button class="add-btn" onclick="addTask()">+ Quest</button>
+      </div>
+      <div class="cat-row" id="cat-row">
+        <button class="cat-btn active" data-cat="general" onclick="selectCat(this)"><span>📋</span>General</button>
+        <button class="cat-btn" data-cat="study" onclick="selectCat(this)"><span>📚</span>Study</button>
+        <button class="cat-btn" data-cat="health" onclick="selectCat(this)"><span>💪</span>Health</button>
+        <button class="cat-btn" data-cat="creative" onclick="selectCat(this)"><span>🎨</span>Creative</button>
+        <button class="cat-btn" data-cat="social" onclick="selectCat(this)"><span>🤝</span>Social</button>
+      </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-bar">
+      <button class="ftab active" data-f="all" onclick="setFilter('all',this)">All</button>
+      <button class="ftab" data-f="active" onclick="setFilter('active',this)">Active</button>
+      <button class="ftab" data-f="done" onclick="setFilter('done',this)">Completed</button>
+    </div>
+
+    <div class="task-list" id="task-list"></div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- DAILY QUESTS -->
+    <div class="rpanel">
+      <div class="rp-title"><span class="rp-title-icon">📅</span> Daily Quests</div>
+      <div class="dq-list" id="dq-list"></div>
+    </div>
+
+    <!-- BADGES -->
+    <div class="rpanel">
+      <div class="rp-title"><span class="rp-title-icon">🏆</span> Achievements</div>
+      <div class="badges-grid" id="badges-grid"></div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="rpanel">
+      <div class="rp-title"><span class="rp-title-icon">📜</span> Activity Log</div>
+      <div class="history-list" id="history-list">
+        <div style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0">No activity yet</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<!-- XP POP -->
+<div class="xp-pop" id="xp-pop">⚡ <span id="xp-pop-txt">+50 XP</span></div>
+
+<!-- BADGE POP -->
+<div class="badge-pop-overlay" id="bp-overlay" onclick="closeBadgePop()"></div>
+<div class="badge-pop" id="badge-pop">
+  <div class="badge-pop-icon" id="bp-icon">🏆</div>
+  <div class="badge-pop-title" id="bp-title">Badge Unlocked!</div>
+  <div class="badge-pop-sub" id="bp-sub">Achievement unlocked</div>
+  <button class="badge-pop-close" onclick="closeBadgePop()">Awesome! 🎉</button>
+</div>
+
+<!-- LEVEL UP POP -->
+<div class="badge-pop-overlay" id="lu-overlay" onclick="closeLvlPop()"></div>
+<div class="lvlup-pop" id="lvlup-pop">
+  <div class="lvlup-icon">🌟</div>
+  <div class="lvlup-title" id="lu-title">Level Up!</div>
+  <div class="lvlup-sub" id="lu-sub">You reached Level 2!</div>
+  <button class="badge-pop-close" style="margin-top:16px;background:var(--purple)" onclick="closeLvlPop()">Let's go! ⚔️</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

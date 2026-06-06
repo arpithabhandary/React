@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Small extra utilities for the project */
+.card { @apply bg-slate-800/80 border border-slate-700/60 rounded-lg p-4; }
+.muted { @apply text-slate-400 }
+
+/* Background wallpaper: small transparent GIF as placeholder. Replace with your own
+	 wallpaper.gif by changing the URL to '/wallpaper.gif' or updating this data URL. */
+body {
+	/* Use wallpaper.gif from project root. Ensure D:\internship\wallpaper.gif exists. */
+	background-image: url('/wallpaper.gif');
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
